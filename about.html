@@ -25,11 +25,13 @@
         </div>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <!-- Pure CSS Mobile Menu Toggle (No JavaScript) -->
+      <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-label="Toggle navigation menu">
+      <label for="menu-toggle" class="menu-toggle" aria-hidden="true">
         <span></span>
         <span></span>
         <span></span>
-      </button>
+      </label>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
@@ -147,7 +149,7 @@
           <div class="feature-card">
             <div class="feature-icon">02</div>
             <h3>Clear Comparisons</h3>
-            <p>Straightforward PKR sample pricing and category filters help travelers choose quickly.</p>
+            <p>Straightforward PKR sample pricing and summary tables help travelers choose quickly.</p>
           </div>
 
           <div class="feature-card">
@@ -209,8 +211,39 @@
       </div>
     </section>
 
-    <!-- 5. DESTINATION SNAPSHOT GALLERY -->
-    <section class="section section-beige">
+    <!-- 5. HOW TO PLAN YOUR TRIP (Ordered List Demonstration) -->
+    <section class="section section-beige" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Simple Process</span>
+          <h2>How to Plan Your Sample Journey</h2>
+          <p>Four straightforward steps to explore and choose the right package from our catalogue.</p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <ol class="steps-list">
+          <li>
+            <strong>Browse Categories</strong>
+            Visit the Packages page and choose between Domestic, International, or Religious tours.
+          </li>
+          <li>
+            <strong>Compare Rates &amp; Durations</strong>
+            Review the package comparison table to match durations and PKR sample pricing with your budget.
+          </li>
+          <li>
+            <strong>Inspect Package Details</strong>
+            Click any package card to jump directly to its full description, facilities, and highlights.
+          </li>
+          <li>
+            <strong>Send an Inquiry (Demo)</strong>
+            Open the Contact page to explore our HTML5-validated sample inquiry form and office hours.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. DESTINATION SNAPSHOT GALLERY -->
+    <section class="section section-white">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Scenic Inspiration</span>
@@ -251,7 +284,7 @@
           </a>
           <p>
             An academic ITC Lab Travel &amp; Tour Packages Catalogue website showcasing domestic,
-            international, and religious travel plans with clean HTML, CSS, and JavaScript.
+            international, and religious travel plans built with pure HTML5 and CSS3.
           </p>
         </div>
 
@@ -268,9 +301,9 @@
         <div class="footer-col">
           <h3>Categories</h3>
           <ul class="footer-links">
-            <li><a href="packages.html?category=domestic">Domestic Tours</a></li>
-            <li><a href="packages.html?category=international">International Tours</a></li>
-            <li><a href="packages.html?category=religious">Religious Tours</a></li>
+            <li><a href="packages.html#domestic">Domestic Tours</a></li>
+            <li><a href="packages.html#international">International Tours</a></li>
+            <li><a href="packages.html#religious">Religious Tours</a></li>
           </ul>
         </div>
 
@@ -292,6 +325,5 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
 </body>
 </html>

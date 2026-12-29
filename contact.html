@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact Us | WanderWise Travels</title>
-  <meta name="description" content="Submit a demonstration booking inquiry using our JavaScript-validated contact form. Academic ITC Lab project.">
+  <meta name="description" content="Contact WanderWise Travels using our HTML5-validated demo inquiry form. Built with pure HTML5 and CSS3 for an academic ITC Lab project.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +25,13 @@
         </div>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <!-- Pure CSS Mobile Menu Toggle (No JavaScript) -->
+      <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-label="Toggle navigation menu">
+      <label for="menu-toggle" class="menu-toggle" aria-hidden="true">
         <span></span>
         <span></span>
         <span></span>
-      </button>
+      </label>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
@@ -49,7 +51,7 @@
       <span class="eyebrow" style="color: #f3d78e;">Get In Touch</span>
       <h1>Contact &amp; Tour Inquiry</h1>
       <p>
-        Select a travel package and test our client-side JavaScript form validation below.
+        Select a travel package and try our HTML5-validated inquiry form below.
         All contact details on this page are fictional placeholders for demonstration.
       </p>
       <div class="breadcrumb">
@@ -99,23 +101,44 @@
 
             <div class="info-item">
               <div class="info-icon">&#9719;</div>
-              <div>
-                <strong>Sample Hours</strong>
-                <span>Monday &ndash; Saturday: 9:00 AM &ndash; 6:00 PM</span>
+              <div style="width: 100%;">
+                <strong>Sample Office Hours</strong>
+                <table class="hours-table" aria-label="Sample Office Hours">
+                  <thead>
+                    <tr>
+                      <th scope="col">Day</th>
+                      <th scope="col">Hours (Demo)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Mon &ndash; Fri</td>
+                      <td>9:00 AM &ndash; 6:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td>Saturday</td>
+                      <td>10:00 AM &ndash; 3:00 PM</td>
+                    </tr>
+                    <tr>
+                      <td>Sunday</td>
+                      <td>Closed</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
 
           <div style="border-top: 1px solid rgba(255,255,255,0.16); padding-top: 20px;">
-            <h3 style="font-size: 1rem; margin-bottom: 6px;">Social Media (Placeholder Links)</h3>
+            <h3 style="font-size: 1rem; margin-bottom: 6px;">Social Media (Demo Badges)</h3>
             <p style="font-size: 0.82rem; color: rgba(255,255,255,0.68);">
-              These buttons are non-functional placeholder links for UI demonstration.
+              No active social accounts are linked because this is a fictional academic project.
             </p>
             <div class="social-links">
-              <a href="#social-placeholder" aria-label="Facebook placeholder link">Facebook</a>
-              <a href="#social-placeholder" aria-label="Instagram placeholder link">Instagram</a>
-              <a href="#social-placeholder" aria-label="YouTube placeholder link">YouTube</a>
-              <a href="#social-placeholder" aria-label="WhatsApp placeholder link">WhatsApp</a>
+              <span>Facebook</span>
+              <span>Instagram</span>
+              <span>YouTube</span>
+              <span>WhatsApp</span>
             </div>
           </div>
         </aside>
@@ -125,34 +148,31 @@
           <span class="eyebrow">Booking Inquiry Form</span>
           <h2 style="margin-bottom: 8px;">Send a Travel Inquiry</h2>
           <p class="form-notice">
-            <strong>Notice:</strong> This form uses client-side JavaScript validation only.
-            Submitting the form displays a confirmation message locally &mdash;
-            <strong>no information is transmitted to any real server.</strong>
+            <strong>Academic Demo Notice:</strong> This form uses <strong>HTML5 browser validation only</strong>
+            (required fields, email, and phone input types). <strong>No backend server is connected,</strong>
+            so submitting this form does not send or store any message.
           </p>
 
-          <form id="contact-form" novalidate>
+          <form action="contact.html#contact-form" method="get" id="contact-form">
             <div class="form-grid">
               <div class="form-group">
                 <label for="fullName">Full Name *</label>
-                <input type="text" id="fullName" name="fullName" placeholder="e.g., Ali Hassan (Sample)">
-                <span class="error-message" id="fullName-error"></span>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g., Ali Hassan (Sample)" minlength="3" required>
               </div>
 
               <div class="form-group">
                 <label for="email">Email Address *</label>
-                <input type="email" id="email" name="email" placeholder="e.g., traveler@example.com">
-                <span class="error-message" id="email-error"></span>
+                <input type="email" id="email" name="email" placeholder="e.g., traveler@example.com" required>
               </div>
 
               <div class="form-group">
                 <label for="phone">Phone Number *</label>
-                <input type="tel" id="phone" name="phone" placeholder="e.g., 0300-0000000">
-                <span class="error-message" id="phone-error"></span>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., 0300-0000000" pattern="[0-9+\-\s]{10,15}" title="Enter 10 to 15 digits (spaces, + or - allowed)" required>
               </div>
 
               <div class="form-group">
                 <label for="package">Selected Package *</label>
-                <select id="package" name="package">
+                <select id="package" name="package" required>
                   <option value="">-- Choose a Package --</option>
                   <optgroup label="Domestic Tours">
                     <option value="Hunza Valley Adventure">Hunza Valley Adventure (PKR 45,000)</option>
@@ -172,21 +192,22 @@
                   </optgroup>
                   <option value="General Inquiry">General Travel Inquiry</option>
                 </select>
-                <span class="error-message" id="package-error"></span>
               </div>
 
               <div class="form-group full-width">
                 <label for="message">Message / Travel Notes *</label>
-                <textarea id="message" name="message" placeholder="Share preferred travel dates, group size, or questions (demo only)..."></textarea>
-                <span class="error-message" id="message-error"></span>
+                <textarea id="message" name="message" placeholder="Share preferred travel dates, group size, or questions (demo only)..." minlength="10" required></textarea>
               </div>
             </div>
 
-            <button type="submit" class="btn btn-gold" style="width: 100%;">Submit Demo Inquiry</button>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gold" style="flex: 1;">Validate Demo Form</button>
+              <button type="reset" class="btn btn-outline-navy">Clear Form</button>
+            </div>
+            <p class="form-demo-footer">
+              Clicking &ldquo;Validate Demo Form&rdquo; checks required fields in your browser only. No email or message is sent.
+            </p>
           </form>
-
-          <!-- Success Feedback Box -->
-          <div id="form-success" class="form-success" role="status" aria-live="polite"></div>
         </div>
 
       </div>
@@ -207,7 +228,7 @@
           </a>
           <p>
             An academic ITC Lab Travel &amp; Tour Packages Catalogue website showcasing domestic,
-            international, and religious travel plans with clean HTML, CSS, and JavaScript.
+            international, and religious travel plans built with pure HTML5 and CSS3.
           </p>
         </div>
 
@@ -224,9 +245,9 @@
         <div class="footer-col">
           <h3>Categories</h3>
           <ul class="footer-links">
-            <li><a href="packages.html?category=domestic">Domestic Tours</a></li>
-            <li><a href="packages.html?category=international">International Tours</a></li>
-            <li><a href="packages.html?category=religious">Religious Tours</a></li>
+            <li><a href="packages.html#domestic">Domestic Tours</a></li>
+            <li><a href="packages.html#international">International Tours</a></li>
+            <li><a href="packages.html#religious">Religious Tours</a></li>
           </ul>
         </div>
 
@@ -248,6 +269,5 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
 </body>
 </html>

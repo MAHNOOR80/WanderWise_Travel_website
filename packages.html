@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Travel Packages | WanderWise Travels</title>
-  <meta name="description" content="Browse all 10 Domestic, International, and Religious tour packages offered in the WanderWise Travels sample catalogue.">
+  <meta name="description" content="Browse all 10 Domestic, International, and Religious tour packages with detailed sections and a comparison table. Built with pure HTML5 and CSS3.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <!-- External CSS Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,11 +26,13 @@
         </div>
       </a>
 
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <!-- Pure CSS Mobile Menu Toggle (No JavaScript) -->
+      <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-label="Toggle navigation menu">
+      <label for="menu-toggle" class="menu-toggle" aria-hidden="true">
         <span></span>
         <span></span>
         <span></span>
-      </button>
+      </label>
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
@@ -44,13 +47,13 @@
   </header>
 
   <!-- ==================== PAGE BANNER ==================== -->
-  <section class="page-banner">
+  <section class="page-banner" id="top">
     <div class="container">
       <span class="eyebrow" style="color: #f3d78e;">Complete Catalogue</span>
       <h1>Travel &amp; Tour Packages</h1>
       <p>
         Explore our 10 curated domestic, international, and religious tour packages.
-        Use the category filters below to quickly find the right journey for you.
+        Click any category link or package card below to jump straight to its full details.
       </p>
       <div class="breadcrumb">
         <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Packages</span>
@@ -58,374 +61,798 @@
     </div>
   </section>
 
-  <!-- ==================== PACKAGES CATALOGUE ==================== -->
+  <!-- ==================== MAIN CONTENT ==================== -->
   <main>
-    <section class="section section-beige">
+
+    <!-- 1. PACKAGE CARDS CATALOGUE -->
+    <section class="section section-beige" id="all-packages">
       <div class="container">
 
-        <!-- Illustrative Data Notice (Inline CSS margin demonstration) -->
+        <!-- Illustrative Data Notice (Inline CSS demonstration) -->
         <div class="illustrative-note" style="margin-bottom: 24px;">
           <strong>Academic Demonstration Notice:</strong> All prices (PKR), durations, facilities,
           and itinerary highlights listed below are <strong>illustrative sample details</strong>
-          created for this university ITC Lab catalogue project.
+          created for this university ITC Lab catalogue project. Click any package card to view its full details below.
         </div>
 
-        <!-- Category Filter Bar (Controlled by js/script.js) -->
-        <div class="filter-wrapper" role="region" aria-label="Package Category Filters">
+        <!-- Pure HTML Category Navigation Links (Replaces JS Filtering) -->
+        <div class="filter-wrapper" role="navigation" aria-label="Jump to Package Categories">
           <div class="filter-buttons">
-            <button type="button" class="filter-btn active" data-filter="all">All Packages</button>
-            <button type="button" class="filter-btn" data-filter="domestic">Domestic</button>
-            <button type="button" class="filter-btn" data-filter="international">International</button>
-            <button type="button" class="filter-btn" data-filter="religious">Religious</button>
+            <a href="#all-packages" class="filter-btn active">All Packages (10)</a>
+            <a href="#domestic" class="filter-btn">Domestic (5)</a>
+            <a href="#international" class="filter-btn">International (3)</a>
+            <a href="#religious" class="filter-btn">Religious (2)</a>
+            <a href="#price-table" class="filter-btn">Comparison Table</a>
           </div>
-          <div id="package-count" class="package-count">Showing 10 packages</div>
+          <div class="package-count">10 total sample packages</div>
         </div>
 
-        <!-- Responsive 10-Package Grid (CSS Grid) -->
-        <div class="packages-grid" id="packages-grid">
+        <!-- ===== DOMESTIC TOURS (5 Packages) ===== -->
+        <div class="category-section" id="domestic">
+          <div class="category-heading">
+            <h2>Domestic Tours</h2>
+            <span>5 Northern Pakistan Packages</span>
+          </div>
 
-          <!-- 1. Hunza Valley Adventure (Domestic) -->
-          <article class="package-card" data-category="domestic">
-            <div class="card-media">
-              <img src="images/hunza.jpg" alt="Panoramic view of Hunza Valley framed by lush green terraces and snow-capped Karakoram peaks" loading="lazy">
-              <span class="category-badge badge-domestic">Domestic</span>
-              <span class="duration-badge">5 Days / 4 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Hunza Valley Adventure</h2>
-              <p class="card-desc">
-                Discover turquoise Attabad Lake, Passu Cones, Baltit Fort, and golden mountain vistas across Hunza.
-              </p>
-              <div class="facilities-list">
-                <span>Hotel Stay</span>
-                <span>Breakfast</span>
-                <span>AC Transport</span>
-                <span>Tour Guide</span>
+          <div class="packages-grid">
+            <!-- 1. Hunza Valley Adventure -->
+            <a href="#hunza-details" class="package-card">
+              <div class="card-media">
+                <img src="images/hunza.jpg" alt="Panoramic view of Hunza Valley framed by lush green terraces and snow-capped Karakoram peaks" loading="lazy">
+                <span class="category-badge badge-domestic">Domestic</span>
+                <span class="duration-badge">5 Days / 4 Nights</span>
               </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 45,000</span>
+              <div class="card-body">
+                <h3 class="card-title">Hunza Valley Adventure</h3>
+                <p class="card-desc">
+                  Discover turquoise Attabad Lake, Passu Cones, Baltit Fort, and golden mountain vistas across Hunza.
+                </p>
+                <div class="facilities-list">
+                  <span>Hotel Stay</span>
+                  <span>Breakfast</span>
+                  <span>AC Transport</span>
+                  <span>Tour Guide</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Hunza Valley Adventure">Details</button>
-                  <a href="contact.html?package=Hunza%20Valley%20Adventure" class="btn btn-gold btn-sm">Book Now</a>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 45,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </a>
 
-          <!-- 2. Skardu Explorer (Domestic) -->
-          <article class="package-card" data-category="domestic">
-            <div class="card-media">
-              <img src="images/skardu.jpg" alt="Shangrila alpine lake surrounded by rugged peaks in Skardu, Pakistan" loading="lazy">
-              <span class="category-badge badge-domestic">Domestic</span>
-              <span class="duration-badge">6 Days / 5 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Skardu Explorer</h2>
-              <p class="card-desc">
-                Explore high-altitude alpine lakes, Shigar Fort, and dramatic Karakoram landscapes in Skardu.
-              </p>
-              <div class="facilities-list">
-                <span>Hotel Stay</span>
-                <span>Breakfast</span>
-                <span>Jeep Tours</span>
-                <span>Guide</span>
+            <!-- 2. Skardu Explorer -->
+            <a href="#skardu-details" class="package-card">
+              <div class="card-media">
+                <img src="images/skardu.jpg" alt="Shangrila alpine lake surrounded by rugged peaks in Skardu, Pakistan" loading="lazy">
+                <span class="category-badge badge-domestic">Domestic</span>
+                <span class="duration-badge">6 Days / 5 Nights</span>
               </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 55,000</span>
+              <div class="card-body">
+                <h3 class="card-title">Skardu Explorer</h3>
+                <p class="card-desc">
+                  Explore high-altitude alpine lakes, Shigar Fort, and dramatic Karakoram landscapes in Skardu.
+                </p>
+                <div class="facilities-list">
+                  <span>Hotel Stay</span>
+                  <span>Breakfast</span>
+                  <span>Jeep Tours</span>
+                  <span>Guide</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Skardu Explorer">Details</button>
-                  <a href="contact.html?package=Skardu%20Explorer" class="btn btn-gold btn-sm">Book Now</a>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 55,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </a>
 
-          <!-- 3. Swat Valley Escape (Domestic) -->
-          <article class="package-card" data-category="domestic">
-            <div class="card-media">
-              <img src="images/swat.jpg" alt="Lush green hills and glacial river flowing through Swat Valley" loading="lazy">
-              <span class="category-badge badge-domestic">Domestic</span>
-              <span class="duration-badge">3 Days / 2 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Swat Valley Escape</h2>
-              <p class="card-desc">
-                Unwind beside pine forests, emerald rivers, and refreshing hills of Malam Jabba and Bahrain.
-              </p>
-              <div class="facilities-list">
-                <span>Hotel Stay</span>
-                <span>Breakfast</span>
-                <span>Transport</span>
-                <span>Sightseeing</span>
+            <!-- 3. Swat Valley Escape -->
+            <a href="#swat-details" class="package-card">
+              <div class="card-media">
+                <img src="images/swat.jpg" alt="Lush green hills and glacial river flowing through Swat Valley" loading="lazy">
+                <span class="category-badge badge-domestic">Domestic</span>
+                <span class="duration-badge">3 Days / 2 Nights</span>
               </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 30,000</span>
+              <div class="card-body">
+                <h3 class="card-title">Swat Valley Escape</h3>
+                <p class="card-desc">
+                  Unwind beside pine forests, emerald rivers, and refreshing hills of Malam Jabba and Bahrain.
+                </p>
+                <div class="facilities-list">
+                  <span>Hotel Stay</span>
+                  <span>Breakfast</span>
+                  <span>Transport</span>
+                  <span>Sightseeing</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Swat Valley Escape">Details</button>
-                  <a href="contact.html?package=Swat%20Valley%20Escape" class="btn btn-gold btn-sm">Book Now</a>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 30,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </a>
 
-          <!-- 4. Murree Family Tour (Domestic) -->
-          <article class="package-card" data-category="domestic">
-            <div class="card-media">
-              <img src="images/murree.jpg" alt="Misty pine-covered mountain ridges and cottages in Murree Hills" loading="lazy">
-              <span class="category-badge badge-domestic">Domestic</span>
-              <span class="duration-badge">2 Days / 1 Night</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Murree Family Tour</h2>
-              <p class="card-desc">
-                A cozy weekend hill-station trip ideal for families looking for crisp air and scenic viewpoints.
-              </p>
-              <div class="facilities-list">
-                <span>Family Hotel</span>
-                <span>Breakfast</span>
-                <span>AC Transport</span>
-                <span>Leisure Stops</span>
+            <!-- 4. Murree Family Tour -->
+            <a href="#murree-details" class="package-card">
+              <div class="card-media">
+                <img src="images/murree.jpg" alt="Misty pine-covered mountain ridges and cottages in Murree Hills" loading="lazy">
+                <span class="category-badge badge-domestic">Domestic</span>
+                <span class="duration-badge">2 Days / 1 Night</span>
               </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 25,000</span>
+              <div class="card-body">
+                <h3 class="card-title">Murree Family Tour</h3>
+                <p class="card-desc">
+                  A cozy weekend hill-station trip ideal for families looking for crisp air and scenic viewpoints.
+                </p>
+                <div class="facilities-list">
+                  <span>Family Hotel</span>
+                  <span>Breakfast</span>
+                  <span>AC Transport</span>
+                  <span>Leisure Stops</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Murree Family Tour">Details</button>
-                  <a href="contact.html?package=Murree%20Family%20Tour" class="btn btn-gold btn-sm">Book Now</a>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 25,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </a>
 
-          <!-- 5. Naran Kaghan Getaway (Domestic) -->
-          <article class="package-card" data-category="domestic">
-            <div class="card-media">
-              <img src="images/naran.jpg" alt="Emerald Lake Saif-ul-Malook surrounded by snow-dusted peaks in Naran Kaghan" loading="lazy">
-              <span class="category-badge badge-domestic">Domestic</span>
-              <span class="duration-badge">4 Days / 3 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Naran Kaghan Getaway</h2>
-              <p class="card-desc">
-                Journey along the Kunhar River to iconic Lake Saif-ul-Malook, Lulusar Lake, and alpine meadows.
-              </p>
-              <div class="facilities-list">
-                <span>Hotel Stay</span>
-                <span>Breakfast</span>
-                <span>Jeep Ride</span>
-                <span>Coordinator</span>
+            <!-- 5. Naran Kaghan Getaway -->
+            <a href="#naran-details" class="package-card">
+              <div class="card-media">
+                <img src="images/naran.jpg" alt="Emerald Lake Saif-ul-Malook surrounded by snow-dusted peaks in Naran Kaghan" loading="lazy">
+                <span class="category-badge badge-domestic">Domestic</span>
+                <span class="duration-badge">4 Days / 3 Nights</span>
               </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 35,000</span>
+              <div class="card-body">
+                <h3 class="card-title">Naran Kaghan Getaway</h3>
+                <p class="card-desc">
+                  Journey along the Kunhar River to iconic Lake Saif-ul-Malook, Lulusar Lake, and alpine meadows.
+                </p>
+                <div class="facilities-list">
+                  <span>Hotel Stay</span>
+                  <span>Breakfast</span>
+                  <span>Jeep Ride</span>
+                  <span>Coordinator</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Naran Kaghan Getaway">Details</button>
-                  <a href="contact.html?package=Naran%20Kaghan%20Getaway" class="btn btn-gold btn-sm">Book Now</a>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 35,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </a>
+          </div>
+        </div>
 
-          <!-- 6. Dubai Explorer (International) -->
-          <article class="package-card" data-category="international">
-            <div class="card-media">
-              <img src="images/dubai.jpg" alt="Dubai skyline with Burj Khalifa illuminated at golden twilight" loading="lazy">
-              <span class="category-badge badge-international">International</span>
-              <span class="duration-badge">5 Days / 4 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Dubai Explorer</h2>
-              <p class="card-desc">
-                Experience futuristic skylines, waterfront promenades, shopping landmarks, and desert safari thrills.
-              </p>
-              <div class="facilities-list">
-                <span>4-Star Hotel</span>
-                <span>City Tour</span>
-                <span>Desert Safari</span>
-                <span>Transfers</span>
-              </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 180,000</span>
-                </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Dubai Explorer">Details</button>
-                  <a href="contact.html?package=Dubai%20Explorer" class="btn btn-gold btn-sm">Book Now</a>
-                </div>
-              </div>
-            </div>
-          </article>
+        <!-- ===== INTERNATIONAL TOURS (3 Packages) ===== -->
+        <div class="category-section" id="international">
+          <div class="category-heading">
+            <h2>International Tours</h2>
+            <span>3 Global Holiday Packages</span>
+          </div>
 
-          <!-- 7. Turkey Discovery (International) -->
-          <article class="package-card" data-category="international">
-            <div class="card-media">
-              <img src="images/turkey.jpg" alt="Colorful hot air balloons floating above Cappadocia valleys in Turkey" loading="lazy">
-              <span class="category-badge badge-international">International</span>
-              <span class="duration-badge">7 Days / 6 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Turkey Discovery</h2>
-              <p class="card-desc">
-                Blend Istanbul's timeless heritage with Cappadocia's iconic fairy-chimney sunrise landscapes.
-              </p>
-              <div class="facilities-list">
-                <span>Hotel Stay</span>
-                <span>Breakfast</span>
-                <span>Guided Tours</span>
-                <span>Transfers</span>
+          <div class="packages-grid">
+            <!-- 6. Dubai Explorer -->
+            <a href="#dubai-details" class="package-card">
+              <div class="card-media">
+                <img src="images/dubai.jpg" alt="Dubai skyline with Burj Khalifa illuminated at golden twilight" loading="lazy">
+                <span class="category-badge badge-international">International</span>
+                <span class="duration-badge">5 Days / 4 Nights</span>
               </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 250,000</span>
+              <div class="card-body">
+                <h3 class="card-title">Dubai Explorer</h3>
+                <p class="card-desc">
+                  Experience futuristic skylines, waterfront promenades, shopping landmarks, and desert safari thrills.
+                </p>
+                <div class="facilities-list">
+                  <span>4-Star Hotel</span>
+                  <span>City Tour</span>
+                  <span>Desert Safari</span>
+                  <span>Transfers</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Turkey Discovery">Details</button>
-                  <a href="contact.html?package=Turkey%20Discovery" class="btn btn-gold btn-sm">Book Now</a>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 180,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </a>
 
-          <!-- 8. Maldives Luxury Escape (International) -->
-          <article class="package-card" data-category="international">
-            <div class="card-media">
-              <img src="images/maldives.jpg" alt="Luxury overwater wooden villas over turquoise lagoon in the Maldives" loading="lazy">
-              <span class="category-badge badge-international">International</span>
-              <span class="duration-badge">5 Days / 4 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Maldives Luxury Escape</h2>
-              <p class="card-desc">
-                Relax above crystal-clear turquoise lagoons with serene sunsets, coral reefs, and island hospitality.
-              </p>
-              <div class="facilities-list">
-                <span>Resort Stay</span>
-                <span>Speedboat</span>
-                <span>Meal Plan</span>
-                <span>Lagoon Access</span>
+            <!-- 7. Turkey Discovery -->
+            <a href="#turkey-details" class="package-card">
+              <div class="card-media">
+                <img src="images/turkey.jpg" alt="Colorful hot air balloons floating above Cappadocia valleys in Turkey" loading="lazy">
+                <span class="category-badge badge-international">International</span>
+                <span class="duration-badge">7 Days / 6 Nights</span>
               </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 320,000</span>
+              <div class="card-body">
+                <h3 class="card-title">Turkey Discovery</h3>
+                <p class="card-desc">
+                  Blend Istanbul's timeless heritage with Cappadocia's iconic fairy-chimney sunrise landscapes.
+                </p>
+                <div class="facilities-list">
+                  <span>Hotel Stay</span>
+                  <span>Breakfast</span>
+                  <span>Guided Tours</span>
+                  <span>Transfers</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Maldives Luxury Escape">Details</button>
-                  <a href="contact.html?package=Maldives%20Luxury%20Escape" class="btn btn-gold btn-sm">Book Now</a>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 250,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </a>
 
-          <!-- 9. Makkah Umrah Package (Religious) -->
-          <article class="package-card" data-category="religious">
-            <div class="card-media">
-              <img src="images/makkah.jpg" alt="Masjid al-Haram courtyard and Kaaba framed by an ornate archway at sunrise in Makkah" style="object-position: center 62%;" loading="lazy">
-              <span class="category-badge badge-religious">Religious</span>
-              <span class="duration-badge">7 Days / 6 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Makkah Umrah Package</h2>
-              <p class="card-desc">
-                A serene Umrah travel plan offering supportive guidance, nearby hotel options, and ziyarat tours.
-              </p>
-              <div class="facilities-list">
-                <span>Visa Guidance</span>
-                <span>Hotel Stay</span>
-                <span>Ziyarat</span>
-                <span>Transfers</span>
+            <!-- 8. Maldives Luxury Escape -->
+            <a href="#maldives-details" class="package-card">
+              <div class="card-media">
+                <img src="images/maldives.jpg" alt="Luxury overwater wooden villas over turquoise lagoon in the Maldives" loading="lazy">
+                <span class="category-badge badge-international">International</span>
+                <span class="duration-badge">5 Days / 4 Nights</span>
               </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 280,000</span>
+              <div class="card-body">
+                <h3 class="card-title">Maldives Luxury Escape</h3>
+                <p class="card-desc">
+                  Relax above crystal-clear turquoise lagoons with serene sunsets, coral reefs, and island hospitality.
+                </p>
+                <div class="facilities-list">
+                  <span>Resort Stay</span>
+                  <span>Speedboat</span>
+                  <span>Meal Plan</span>
+                  <span>Lagoon Access</span>
                 </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Makkah Umrah Package">Details</button>
-                  <a href="contact.html?package=Makkah%20Umrah%20Package" class="btn btn-gold btn-sm">Book Now</a>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 320,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
                 </div>
               </div>
-            </div>
-          </article>
+            </a>
+          </div>
+        </div>
 
-          <!-- 10. Madinah Spiritual Journey (Religious) -->
-          <article class="package-card" data-category="religious">
-            <div class="card-media">
-              <img src="images/madinah.jpg" alt="Al-Masjid an-Nabawi Green Dome and marble courtyard at sunset in Madinah" loading="lazy">
-              <span class="category-badge badge-religious">Religious</span>
-              <span class="duration-badge">7 Days / 6 Nights</span>
-            </div>
-            <div class="card-body">
-              <h2 class="card-title">Madinah Spiritual Journey</h2>
-              <p class="card-desc">
-                Experience peaceful days near Al-Masjid an-Nabawi with guided visits to historic sacred landmarks.
-              </p>
-              <div class="facilities-list">
-                <span>Visa Guidance</span>
-                <span>Hotel Stay</span>
-                <span>Ziyarat</span>
-                <span>Group Support</span>
-              </div>
-              <div class="card-footer">
-                <div class="price-block">
-                  <span class="price-label">Illustrative Price</span>
-                  <span class="price-value">PKR 260,000</span>
-                </div>
-                <div class="card-actions">
-                  <button type="button" class="btn btn-outline-navy btn-sm view-details-btn" data-package="Madinah Spiritual Journey">Details</button>
-                  <a href="contact.html?package=Madinah%20Spiritual%20Journey" class="btn btn-gold btn-sm">Book Now</a>
-                </div>
-              </div>
-            </div>
-          </article>
+        <!-- ===== RELIGIOUS TOURS (2 Packages) ===== -->
+        <div class="category-section" id="religious">
+          <div class="category-heading">
+            <h2>Religious Tours</h2>
+            <span>2 Sacred Journey Packages</span>
+          </div>
 
+          <div class="packages-grid">
+            <!-- 9. Makkah Umrah Package -->
+            <a href="#makkah-details" class="package-card">
+              <div class="card-media">
+                <img src="images/makkah.jpg" alt="Masjid al-Haram courtyard and Kaaba framed by an ornate archway at sunrise in Makkah" style="object-position: center 62%;" loading="lazy">
+                <span class="category-badge badge-religious">Religious</span>
+                <span class="duration-badge">7 Days / 6 Nights</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Makkah Umrah Package</h3>
+                <p class="card-desc">
+                  A serene Umrah travel plan offering supportive guidance, nearby hotel options, and ziyarat tours.
+                </p>
+                <div class="facilities-list">
+                  <span>Visa Guidance</span>
+                  <span>Hotel Stay</span>
+                  <span>Ziyarat</span>
+                  <span>Transfers</span>
+                </div>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 280,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
+                </div>
+              </div>
+            </a>
+
+            <!-- 10. Madinah Spiritual Journey -->
+            <a href="#madinah-details" class="package-card">
+              <div class="card-media">
+                <img src="images/madinah.jpg" alt="Al-Masjid an-Nabawi Green Dome and marble courtyard at sunset in Madinah" loading="lazy">
+                <span class="category-badge badge-religious">Religious</span>
+                <span class="duration-badge">7 Days / 6 Nights</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">Madinah Spiritual Journey</h3>
+                <p class="card-desc">
+                  Experience peaceful days near Al-Masjid an-Nabawi with guided visits to historic sacred landmarks.
+                </p>
+                <div class="facilities-list">
+                  <span>Visa Guidance</span>
+                  <span>Hotel Stay</span>
+                  <span>Ziyarat</span>
+                  <span>Group Support</span>
+                </div>
+                <div class="card-footer">
+                  <div class="price-block">
+                    <span class="price-label">Sample Price</span>
+                    <span class="price-value">PKR 260,000</span>
+                  </div>
+                  <span class="card-link-label">View Details &rarr;</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. QUICK COMPARISON TABLE (HTML Table Demonstration) -->
+    <section class="section section-white" id="price-table" style="scroll-margin-top: 80px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">At a Glance</span>
+          <h2>Package Comparison Table</h2>
+          <p>Compare all 10 sample packages side by side. Click any destination name to jump directly to its full details.</p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="package-table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Destination Package</th>
+                <th scope="col">Category</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Sample Price</th>
+                <th scope="col">Key Facilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><a href="#hunza-details">Hunza Valley Adventure</a></td>
+                <td>Domestic</td>
+                <td>5 Days / 4 Nights</td>
+                <td class="table-price">PKR 45,000</td>
+                <td>Hotel Stay, Breakfast, AC Transport, Guide</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><a href="#skardu-details">Skardu Explorer</a></td>
+                <td>Domestic</td>
+                <td>6 Days / 5 Nights</td>
+                <td class="table-price">PKR 55,000</td>
+                <td>Hotel Stay, Breakfast, Jeep Tours, Guide</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><a href="#swat-details">Swat Valley Escape</a></td>
+                <td>Domestic</td>
+                <td>3 Days / 2 Nights</td>
+                <td class="table-price">PKR 30,000</td>
+                <td>Hotel Stay, Breakfast, Transport, Sightseeing</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><a href="#murree-details">Murree Family Tour</a></td>
+                <td>Domestic</td>
+                <td>2 Days / 1 Night</td>
+                <td class="table-price">PKR 25,000</td>
+                <td>Family Hotel, Breakfast, AC Transport</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><a href="#naran-details">Naran Kaghan Getaway</a></td>
+                <td>Domestic</td>
+                <td>4 Days / 3 Nights</td>
+                <td class="table-price">PKR 35,000</td>
+                <td>Hotel Stay, Breakfast, Jeep Ride, Coordinator</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><a href="#dubai-details">Dubai Explorer</a></td>
+                <td>International</td>
+                <td>5 Days / 4 Nights</td>
+                <td class="table-price">PKR 180,000</td>
+                <td>4-Star Hotel, City Tour, Desert Safari, Transfers</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><a href="#turkey-details">Turkey Discovery</a></td>
+                <td>International</td>
+                <td>7 Days / 6 Nights</td>
+                <td class="table-price">PKR 250,000</td>
+                <td>Hotel Stay, Breakfast, Guided Tours, Transfers</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td><a href="#maldives-details">Maldives Luxury Escape</a></td>
+                <td>International</td>
+                <td>5 Days / 4 Nights</td>
+                <td class="table-price">PKR 320,000</td>
+                <td>Resort Stay, Speedboat, Meal Plan, Lagoon</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td><a href="#makkah-details">Makkah Umrah Package</a></td>
+                <td>Religious</td>
+                <td>7 Days / 6 Nights</td>
+                <td class="table-price">PKR 280,000</td>
+                <td>Visa Guidance, Hotel Stay, Ziyarat, Transfers</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td><a href="#madinah-details">Madinah Spiritual Journey</a></td>
+                <td>Religious</td>
+                <td>7 Days / 6 Nights</td>
+                <td class="table-price">PKR 260,000</td>
+                <td>Visa Guidance, Hotel Stay, Ziyarat, Group Support</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
-  </main>
 
-  <!-- ==================== PACKAGE DETAILS MODAL ==================== -->
-  <div class="modal-backdrop" id="package-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-image-wrap">
-        <img id="modal-img" src="images/hunza.jpg" alt="Selected travel package destination">
-        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close package details">&times;</button>
-      </div>
-      <div class="modal-body">
-        <span class="eyebrow" id="modal-category">Category</span>
-        <h2 id="modal-title">Package Title</h2>
-        <div class="modal-meta">
-          <span class="modal-price" id="modal-price">PKR 0</span>
-          <span style="color: #5B6675; font-size: 0.9rem;">&bull; <span id="modal-duration">Duration</span></span>
+    <!-- 3. DETAILED PACKAGE SECTIONS (Pure HTML Anchor Targets) -->
+    <section class="section section-beige" id="package-details">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Full Itinerary Overview</span>
+          <h2>Detailed Package Information</h2>
+          <p>
+            Destination descriptions, sample pricing, durations, and included facilities for every tour.
+            All information below is illustrative for academic demonstration.
+          </p>
+          <div class="gold-divider"></div>
         </div>
-        <p id="modal-summary" style="color: #4b5563;"></p>
-        <h3 style="margin-top: 18px; font-size: 1.05rem;">Sample Itinerary Highlights &amp; Facilities</h3>
-        <ul class="modal-highlights" id="modal-highlights"></ul>
-        <p style="font-size: 0.8rem; color: #5B6675; margin-bottom: 18px;">
-          Note: All details above are illustrative sample information for academic demonstration only.
-        </p>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-outline-navy btn-sm" id="modal-close-secondary">Close</button>
-          <a href="contact.html" id="modal-book-btn" class="btn btn-gold btn-sm">Book This Package</a>
+
+        <div class="details-stack">
+
+          <!-- 1. Hunza Details -->
+          <article class="detail-card" id="hunza-details">
+            <div class="detail-media">
+              <img src="images/hunza.jpg" alt="Hunza Valley mountain panorama" loading="lazy">
+              <span class="category-badge badge-domestic">Domestic</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">Domestic Tour &bull; Pakistan</span>
+              <h3>Hunza Valley Adventure</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 45,000</span>
+                <span class="detail-duration">5 Days / 4 Nights (Sample)</span>
+              </div>
+              <p>
+                Explore the serene peaks of the Karakoram, turquoise waters of Attabad Lake, and historic
+                forts of Karimabad in a guided small-group northern tour.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>Round-trip AC transport from Islamabad (illustrative)</li>
+                <li>4 nights hotel accommodation on twin/triple sharing basis</li>
+                <li>Daily breakfast and welcome dinner</li>
+                <li>Visits to Attabad Lake, Baltit Fort, Passu Cones &amp; Eagle's Nest</li>
+                <li>Dedicated tour guide throughout the journey</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#domestic" class="btn btn-outline-navy btn-sm">Back to Domestic</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Skardu Details -->
+          <article class="detail-card" id="skardu-details">
+            <div class="detail-media">
+              <img src="images/skardu.jpg" alt="Shangrila alpine lake in Skardu Valley" loading="lazy">
+              <span class="category-badge badge-domestic">Domestic</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">Domestic Tour &bull; Pakistan</span>
+              <h3>Skardu Explorer</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 55,000</span>
+                <span class="detail-duration">6 Days / 5 Nights (Sample)</span>
+              </div>
+              <p>
+                Experience towering granite peaks, alpine lakes, and cold desert dunes in Gilgit-Baltistan's
+                breathtaking Skardu Valley.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>Guided visits to Upper Kachura Lake &amp; Shangrila Resort area</li>
+                <li>Shigar Fort and Katpana Cold Desert excursion</li>
+                <li>Deosai Plains viewpoint (seasonal access, weather permitting)</li>
+                <li>Comfortable hotel stays with daily breakfast</li>
+                <li>Experienced driver &amp; road transport included (sample)</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#domestic" class="btn btn-outline-navy btn-sm">Back to Domestic</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Swat Details -->
+          <article class="detail-card" id="swat-details">
+            <div class="detail-media">
+              <img src="images/swat.jpg" alt="Emerald river and pine hills in Swat Valley" loading="lazy">
+              <span class="category-badge badge-domestic">Domestic</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">Domestic Tour &bull; Pakistan</span>
+              <h3>Swat Valley Escape</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 30,000</span>
+                <span class="detail-duration">3 Days / 2 Nights (Sample)</span>
+              </div>
+              <p>
+                A refreshing short break across lush green hills, rushing rivers, and peaceful mountain towns
+                ideal for students and weekend travelers.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>Mingora, Malam Jabba &amp; Bahrain sightseeing tour</li>
+                <li>2 nights stay in a family-friendly valley hotel</li>
+                <li>Daily breakfast included</li>
+                <li>Chairlift / sightseeing leisure time (tickets optional)</li>
+                <li>Round-trip road transport from pickup point (sample)</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#domestic" class="btn btn-outline-navy btn-sm">Back to Domestic</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Murree Details -->
+          <article class="detail-card" id="murree-details">
+            <div class="detail-media">
+              <img src="images/murree.jpg" alt="Misty pine forest ridges in Murree Hills" loading="lazy">
+              <span class="category-badge badge-domestic">Domestic</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">Domestic Tour &bull; Pakistan</span>
+              <h3>Murree Family Tour</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 25,000</span>
+                <span class="detail-duration">2 Days / 1 Night (Sample)</span>
+              </div>
+              <p>
+                A relaxing pine-forest hillside getaway tailored for families seeking pleasant weather,
+                scenic viewpoints, and easy travel.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>1 night stay at a hill-view family hotel (illustrative)</li>
+                <li>Visits to Mall Road, Patriata &amp; Kashmir Point</li>
+                <li>Daily breakfast and evening tea</li>
+                <li>Private or group AC transport option</li>
+                <li>Child-friendly relaxed itinerary pacing</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#domestic" class="btn btn-outline-navy btn-sm">Back to Domestic</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Naran Details -->
+          <article class="detail-card" id="naran-details">
+            <div class="detail-media">
+              <img src="images/naran.jpg" alt="Lake Saif-ul-Malook in Naran Kaghan Valley" loading="lazy">
+              <span class="category-badge badge-domestic">Domestic</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">Domestic Tour &bull; Pakistan</span>
+              <h3>Naran Kaghan Getaway</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 35,000</span>
+                <span class="detail-duration">4 Days / 3 Nights (Sample)</span>
+              </div>
+              <p>
+                Discover emerald alpine lakes, cool pine forests, and dramatic mountain passes along the
+                iconic Kaghan Valley corridor.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>Jeep excursion to Lake Saif-ul-Malook (illustrative)</li>
+                <li>Visits to Kunhar River, Lulusar Lake &amp; Babusar Top (seasonal)</li>
+                <li>3 nights hotel accommodation with breakfast</li>
+                <li>Guided photography stops along the route</li>
+                <li>Group transport and tour coordinator support</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#domestic" class="btn btn-outline-navy btn-sm">Back to Domestic</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Dubai Details -->
+          <article class="detail-card" id="dubai-details">
+            <div class="detail-media">
+              <img src="images/dubai.jpg" alt="Dubai skyline with Burj Khalifa at twilight" loading="lazy">
+              <span class="category-badge badge-international">International</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">International Tour &bull; UAE</span>
+              <h3>Dubai Explorer</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 180,000</span>
+                <span class="detail-duration">5 Days / 4 Nights (Sample)</span>
+              </div>
+              <p>
+                A vibrant international city break combining futuristic architecture, Arabian desert
+                adventures, and world-class shopping districts.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>Return economy airfare placeholder (subject to availability)</li>
+                <li>4 nights in a 4-star city hotel with daily breakfast</li>
+                <li>Desert safari experience with BBQ dinner (illustrative)</li>
+                <li>Dubai city tour featuring Downtown &amp; Marina views</li>
+                <li>Airport pick-up and drop-off transfers</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#international" class="btn btn-outline-navy btn-sm">Back to International</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Turkey Details -->
+          <article class="detail-card" id="turkey-details">
+            <div class="detail-media">
+              <img src="images/turkey.jpg" alt="Hot air balloons over Cappadocia valleys in Turkey" loading="lazy">
+              <span class="category-badge badge-international">International</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">International Tour &bull; T&uuml;rkiye</span>
+              <h3>Turkey Discovery</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 250,000</span>
+                <span class="detail-duration">7 Days / 6 Nights (Sample)</span>
+              </div>
+              <p>
+                Journey across Istanbul's historic crossroads and Cappadocia's fairy-tale valleys for an
+                unforgettable blend of culture and scenery.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>Guided Istanbul Old City &amp; Bosphorus cruise overview</li>
+                <li>Cappadocia valley viewpoints (balloon ride optional)</li>
+                <li>6 nights hotel stays with daily breakfast</li>
+                <li>Inter-city domestic transfer arrangement (illustrative)</li>
+                <li>Assistance with travel documentation &amp; planning</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#international" class="btn btn-outline-navy btn-sm">Back to International</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. Maldives Details -->
+          <article class="detail-card" id="maldives-details">
+            <div class="detail-media">
+              <img src="images/maldives.jpg" alt="Overwater villas above turquoise lagoon in the Maldives" loading="lazy">
+              <span class="category-badge badge-international">International</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">International Tour &bull; Maldives</span>
+              <h3>Maldives Luxury Escape</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 320,000</span>
+                <span class="detail-duration">5 Days / 4 Nights (Sample)</span>
+              </div>
+              <p>
+                Unwind beside crystal-clear turquoise lagoons, coral reefs, and sunset beaches on a serene
+                island resort getaway.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>4 nights beachfront or overwater resort stay (illustrative)</li>
+                <li>Round-trip airport speedboat transfer</li>
+                <li>Daily breakfast and select resort meal plan</li>
+                <li>Snorkeling &amp; lagoon leisure access</li>
+                <li>Dedicated booking &amp; itinerary coordination</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#international" class="btn btn-outline-navy btn-sm">Back to International</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. Makkah Details -->
+          <article class="detail-card" id="makkah-details">
+            <div class="detail-media">
+              <img src="images/makkah.jpg" alt="Masjid al-Haram courtyard and Kaaba in Makkah" style="object-position: center 62%;" loading="lazy">
+              <span class="category-badge badge-religious">Religious</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">Religious Tour &bull; Saudi Arabia</span>
+              <h3>Makkah Umrah Package</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 280,000</span>
+                <span class="detail-duration">7 Days / 6 Nights (Sample)</span>
+              </div>
+              <p>
+                A thoughtfully organized Umrah journey focused on peace of mind, comfortable hotel proximity,
+                and attentive pilgrim guidance.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>Illustrative return flight &amp; Umrah visa assistance</li>
+                <li>6 nights hotel stay near Masjid al-Haram (sample tier)</li>
+                <li>Guided ziyarat tour of historical sites in Makkah</li>
+                <li>Ground transport between airport and hotel</li>
+                <li>Dedicated group leader for spiritual &amp; logistics support</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#religious" class="btn btn-outline-navy btn-sm">Back to Religious</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10. Madinah Details -->
+          <article class="detail-card" id="madinah-details">
+            <div class="detail-media">
+              <img src="images/madinah.jpg" alt="Al-Masjid an-Nabawi Green Dome and courtyard in Madinah" loading="lazy">
+              <span class="category-badge badge-religious">Religious</span>
+            </div>
+            <div class="detail-body">
+              <span class="eyebrow">Religious Tour &bull; Saudi Arabia</span>
+              <h3>Madinah Spiritual Journey</h3>
+              <div class="detail-meta">
+                <span class="detail-price">PKR 260,000</span>
+                <span class="detail-duration">7 Days / 6 Nights (Sample)</span>
+              </div>
+              <p>
+                A tranquil, well-paced spiritual visit centered around Al-Masjid an-Nabawi with respectful
+                guidance and serene accommodations.
+              </p>
+              <h4>Facilities &amp; Sample Itinerary Highlights</h4>
+              <ul class="detail-highlights">
+                <li>Illustrative return flight &amp; visa processing guidance</li>
+                <li>6 nights hotel accommodation near Al-Masjid an-Nabawi</li>
+                <li>Guided ziyarat of Masjid Quba, Uhud &amp; sacred landmarks</li>
+                <li>Comfortable air-conditioned ground transfers</li>
+                <li>Supportive itinerary tailored for families and elders</li>
+              </ul>
+              <div class="detail-actions">
+                <a href="contact.html" class="btn btn-gold btn-sm">Inquire About This Tour</a>
+                <a href="#religious" class="btn btn-outline-navy btn-sm">Back to Religious</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="#top" class="btn btn-outline-navy">&uarr; Back to Top</a>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+
+  </main>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
@@ -441,7 +868,7 @@
           </a>
           <p>
             An academic ITC Lab Travel &amp; Tour Packages Catalogue website showcasing domestic,
-            international, and religious travel plans with clean HTML, CSS, and JavaScript.
+            international, and religious travel plans built with pure HTML5 and CSS3.
           </p>
         </div>
 
@@ -458,9 +885,9 @@
         <div class="footer-col">
           <h3>Categories</h3>
           <ul class="footer-links">
-            <li><a href="packages.html?category=domestic">Domestic Tours</a></li>
-            <li><a href="packages.html?category=international">International Tours</a></li>
-            <li><a href="packages.html?category=religious">Religious Tours</a></li>
+            <li><a href="packages.html#domestic">Domestic Tours</a></li>
+            <li><a href="packages.html#international">International Tours</a></li>
+            <li><a href="packages.html#religious">Religious Tours</a></li>
           </ul>
         </div>
 
@@ -482,6 +909,5 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
 </body>
 </html>

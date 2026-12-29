@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WanderWise Travels | Your Journey, Our Responsibility</title>
-  <meta name="description" content="Explore domestic, international, and religious tour packages with WanderWise Travels. Academic ITC Lab project showcasing HTML, CSS, and JavaScript.">
+  <meta name="description" content="Explore domestic, international, and religious tour packages with WanderWise Travels. Academic ITC Lab project built with pure HTML5 and CSS3.">
 
   <!-- Optional Google Fonts (falls back gracefully to Georgia & Segoe UI offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,12 +27,13 @@
         </div>
       </a>
 
-      <!-- Mobile Menu Toggle Button -->
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <!-- Pure CSS Mobile Menu Toggle (No JavaScript) -->
+      <input type="checkbox" id="menu-toggle" class="menu-checkbox" aria-label="Toggle navigation menu">
+      <label for="menu-toggle" class="menu-toggle" aria-hidden="true">
         <span></span>
         <span></span>
         <span></span>
-      </button>
+      </label>
 
       <!-- Main Navigation Links -->
       <nav aria-label="Primary Navigation">
@@ -95,7 +96,7 @@
               <h3>Domestic Tours</h3>
               <p>Discover Hunza, Skardu, Swat, Murree, and Naran Kaghan with scenic itineraries.</p>
             </div>
-            <a href="packages.html?category=domestic" class="category-link">Browse 5 Domestic Tours &rarr;</a>
+            <a href="packages.html#domestic" class="category-link">Browse 5 Domestic Tours &rarr;</a>
           </article>
 
           <article class="category-pill-card">
@@ -104,7 +105,7 @@
               <h3>International Tours</h3>
               <p>Experience vibrant cityscapes, ancient wonders, and tranquil island resorts abroad.</p>
             </div>
-            <a href="packages.html?category=international" class="category-link">Browse 3 International Tours &rarr;</a>
+            <a href="packages.html#international" class="category-link">Browse 3 International Tours &rarr;</a>
           </article>
 
           <article class="category-pill-card">
@@ -113,7 +114,7 @@
               <h3>Religious Tours</h3>
               <p>Thoughtfully planned Makkah and Madinah packages designed for comfort and peace.</p>
             </div>
-            <a href="packages.html?category=religious" class="category-link">Browse 2 Religious Tours &rarr;</a>
+            <a href="packages.html#religious" class="category-link">Browse 2 Religious Tours &rarr;</a>
           </article>
         </div>
       </div>
@@ -133,8 +134,8 @@
         </div>
 
         <div class="cards-grid">
-          <!-- Featured Card 1: Hunza -->
-          <article class="package-card">
+          <!-- Featured Card 1: Hunza (Clickable Anchor Card) -->
+          <a href="packages.html#hunza-details" class="package-card">
             <div class="card-media">
               <img src="images/hunza.jpg" alt="Panoramic view of Hunza Valley framed by lush green terraces and snow-capped Karakoram peaks" loading="lazy">
               <span class="category-badge badge-domestic">Domestic</span>
@@ -156,13 +157,13 @@
                   <span class="price-label">Sample Price</span>
                   <span class="price-value">PKR 45,000</span>
                 </div>
-                <a href="contact.html?package=Hunza%20Valley%20Adventure" class="btn btn-navy btn-sm">Book Now</a>
+                <span class="card-link-label">View Details &rarr;</span>
               </div>
             </div>
-          </article>
+          </a>
 
-          <!-- Featured Card 2: Turkey -->
-          <article class="package-card">
+          <!-- Featured Card 2: Turkey (Clickable Anchor Card) -->
+          <a href="packages.html#turkey-details" class="package-card">
             <div class="card-media">
               <img src="images/turkey.jpg" alt="Hot air balloons rising over the rocky valleys of Cappadocia, Turkey at sunrise" loading="lazy">
               <span class="category-badge badge-international">International</span>
@@ -184,13 +185,13 @@
                   <span class="price-label">Sample Price</span>
                   <span class="price-value">PKR 250,000</span>
                 </div>
-                <a href="contact.html?package=Turkey%20Discovery" class="btn btn-navy btn-sm">Book Now</a>
+                <span class="card-link-label">View Details &rarr;</span>
               </div>
             </div>
-          </article>
+          </a>
 
-          <!-- Featured Card 3: Makkah Umrah -->
-          <article class="package-card">
+          <!-- Featured Card 3: Makkah Umrah (Clickable Anchor Card) -->
+          <a href="packages.html#makkah-details" class="package-card">
             <div class="card-media">
               <img src="images/makkah.jpg" alt="Evening view of the illuminated Masjid al-Haram courtyard and Kaaba framed by an archway in Makkah" style="object-position: center 62%;" loading="lazy">
               <span class="category-badge badge-religious">Religious</span>
@@ -212,10 +213,10 @@
                   <span class="price-label">Sample Price</span>
                   <span class="price-value">PKR 280,000</span>
                 </div>
-                <a href="contact.html?package=Makkah%20Umrah%20Package" class="btn btn-navy btn-sm">Book Now</a>
+                <span class="card-link-label">View Details &rarr;</span>
               </div>
             </div>
-          </article>
+          </a>
         </div>
 
         <div style="text-align: center; margin-top: 40px;">
@@ -336,8 +337,8 @@
             <span class="eyebrow" style="color: #f3d78e;">Start Planning</span>
             <h2>Ready to Explore Our Full Tour Catalogue?</h2>
             <p>
-              Filter across Domestic, International, and Religious packages, inspect sample itineraries,
-              and test our interactive booking inquiry form.
+              Browse Domestic, International, and Religious packages, compare rates in our summary table,
+              and review detailed sample itineraries.
             </p>
           </div>
           <a href="packages.html" class="btn btn-gold">Explore All Packages</a>
@@ -361,7 +362,7 @@
           </a>
           <p>
             An academic ITC Lab Travel &amp; Tour Packages Catalogue website showcasing domestic,
-            international, and religious travel plans with clean HTML, CSS, and JavaScript.
+            international, and religious travel plans built with pure HTML5 and CSS3.
           </p>
         </div>
 
@@ -378,9 +379,9 @@
         <div class="footer-col">
           <h3>Categories</h3>
           <ul class="footer-links">
-            <li><a href="packages.html?category=domestic">Domestic Tours</a></li>
-            <li><a href="packages.html?category=international">International Tours</a></li>
-            <li><a href="packages.html?category=religious">Religious Tours</a></li>
+            <li><a href="packages.html#domestic">Domestic Tours</a></li>
+            <li><a href="packages.html#international">International Tours</a></li>
+            <li><a href="packages.html#religious">Religious Tours</a></li>
           </ul>
         </div>
 
@@ -402,7 +403,5 @@
     </div>
   </footer>
 
-  <!-- External JavaScript -->
-  <script src="js/script.js"></script>
 </body>
 </html>
