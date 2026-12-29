@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | WanderWise Travels</title>
+  <meta name="description" content="Submit a demonstration booking inquiry using our JavaScript-validated contact form. Academic ITC Lab project.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER & NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="WanderWise Travels Home">
+        <div class="brand-mark">W</div>
+        <div class="brand-text">
+          <span class="brand-name">WanderWise Travels</span>
+          <span class="brand-tagline">Your Journey, Our Responsibility</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="packages.html" class="nav-cta">View Packages</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE BANNER ==================== -->
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow" style="color: #f3d78e;">Get In Touch</span>
+      <h1>Contact &amp; Tour Inquiry</h1>
+      <p>
+        Select a travel package and test our client-side JavaScript form validation below.
+        All contact details on this page are fictional placeholders for demonstration.
+      </p>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> &nbsp;/&nbsp; <span>Contact</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION (CSS Grid) ==================== -->
+  <main>
+    <section class="section section-beige">
+      <div class="container contact-layout">
+
+        <!-- Left Column: Demonstration Contact Information -->
+        <aside class="contact-info-card">
+          <span class="demo-pill">Demonstration Details Only</span>
+          <h2>Plan Your Sample Journey</h2>
+          <p style="color: rgba(255, 255, 255, 0.78); margin-top: 10px; font-size: 0.94rem;">
+            The phone number, email address, and office address below are fictional sample values
+            used strictly for this university ITC Lab assignment.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon">&#9742;</div>
+              <div>
+                <strong>Demo Phone</strong>
+                <span>+92 300 0000000 (Placeholder)</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">&#9993;</div>
+              <div>
+                <strong>Demo Email</strong>
+                <span>info@wanderwisetravels.example</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">&#9906;</div>
+              <div>
+                <strong>Fictional Office Address</strong>
+                <span>Sample Suite 101, Demo Boulevard, Example City</span>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon">&#9719;</div>
+              <div>
+                <strong>Sample Hours</strong>
+                <span>Monday &ndash; Saturday: 9:00 AM &ndash; 6:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid rgba(255,255,255,0.16); padding-top: 20px;">
+            <h3 style="font-size: 1rem; margin-bottom: 6px;">Social Media (Placeholder Links)</h3>
+            <p style="font-size: 0.82rem; color: rgba(255,255,255,0.68);">
+              These buttons are non-functional placeholder links for UI demonstration.
+            </p>
+            <div class="social-links">
+              <a href="#social-placeholder" aria-label="Facebook placeholder link">Facebook</a>
+              <a href="#social-placeholder" aria-label="Instagram placeholder link">Instagram</a>
+              <a href="#social-placeholder" aria-label="YouTube placeholder link">YouTube</a>
+              <a href="#social-placeholder" aria-label="WhatsApp placeholder link">WhatsApp</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Validated Inquiry Form -->
+        <div class="contact-form-card">
+          <span class="eyebrow">Booking Inquiry Form</span>
+          <h2 style="margin-bottom: 8px;">Send a Travel Inquiry</h2>
+          <p class="form-notice">
+            <strong>Notice:</strong> This form uses client-side JavaScript validation only.
+            Submitting the form displays a confirmation message locally &mdash;
+            <strong>no information is transmitted to any real server.</strong>
+          </p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g., Ali Hassan (Sample)">
+                <span class="error-message" id="fullName-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="e.g., traveler@example.com">
+                <span class="error-message" id="email-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., 0300-0000000">
+                <span class="error-message" id="phone-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="package">Selected Package *</label>
+                <select id="package" name="package">
+                  <option value="">-- Choose a Package --</option>
+                  <optgroup label="Domestic Tours">
+                    <option value="Hunza Valley Adventure">Hunza Valley Adventure (PKR 45,000)</option>
+                    <option value="Skardu Explorer">Skardu Explorer (PKR 55,000)</option>
+                    <option value="Swat Valley Escape">Swat Valley Escape (PKR 30,000)</option>
+                    <option value="Murree Family Tour">Murree Family Tour (PKR 25,000)</option>
+                    <option value="Naran Kaghan Getaway">Naran Kaghan Getaway (PKR 35,000)</option>
+                  </optgroup>
+                  <optgroup label="International Tours">
+                    <option value="Dubai Explorer">Dubai Explorer (PKR 180,000)</option>
+                    <option value="Turkey Discovery">Turkey Discovery (PKR 250,000)</option>
+                    <option value="Maldives Luxury Escape">Maldives Luxury Escape (PKR 320,000)</option>
+                  </optgroup>
+                  <optgroup label="Religious Tours">
+                    <option value="Makkah Umrah Package">Makkah Umrah Package (PKR 280,000)</option>
+                    <option value="Madinah Spiritual Journey">Madinah Spiritual Journey (PKR 260,000)</option>
+                  </optgroup>
+                  <option value="General Inquiry">General Travel Inquiry</option>
+                </select>
+                <span class="error-message" id="package-error"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="message">Message / Travel Notes *</label>
+                <textarea id="message" name="message" placeholder="Share preferred travel dates, group size, or questions (demo only)..."></textarea>
+                <span class="error-message" id="message-error"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold" style="width: 100%;">Submit Demo Inquiry</button>
+          </form>
+
+          <!-- Success Feedback Box -->
+          <div id="form-success" class="form-success" role="status" aria-live="polite"></div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand">
+            <div class="brand-mark">W</div>
+            <div class="brand-text">
+              <span class="brand-name">WanderWise Travels</span>
+              <span class="brand-tagline">Your Journey, Our Responsibility</span>
+            </div>
+          </a>
+          <p>
+            An academic ITC Lab Travel &amp; Tour Packages Catalogue website showcasing domestic,
+            international, and religious travel plans with clean HTML, CSS, and JavaScript.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="packages.html">Travel Packages</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="packages.html?category=domestic">Domestic Tours</a></li>
+            <li><a href="packages.html?category=international">International Tours</a></li>
+            <li><a href="packages.html?category=religious">Religious Tours</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Demo Contact Info</h3>
+          <ul class="footer-contact-list">
+            <li>Phone: +92 300 0000000 (Demo)</li>
+            <li>Email: info@wanderwisetravels.example</li>
+            <li>Office: Sample Street, Demo City (Fictional)</li>
+            <li>Hours: Mon &ndash; Sat, 9:00 AM &ndash; 6:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 WanderWise Travels. Academic ITC Lab Demonstration Project.</p>
+        <p>All package rates, reviews, and contact details are illustrative placeholders.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

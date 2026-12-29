@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderWise Travels | Your Journey, Our Responsibility</title>
+  <meta name="description" content="Explore domestic, international, and religious tour packages with WanderWise Travels. Academic ITC Lab project showcasing HTML, CSS, and JavaScript.">
+
+  <!-- Optional Google Fonts (falls back gracefully to Georgia & Segoe UI offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER & NAVIGATION (Semantic <header> & <nav>) ==================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="WanderWise Travels Home">
+        <div class="brand-mark">W</div>
+        <div class="brand-text">
+          <span class="brand-name">WanderWise Travels</span>
+          <span class="brand-tagline">Your Journey, Our Responsibility</span>
+        </div>
+      </a>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Main Navigation Links -->
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="packages.html" class="nav-cta">Book a Tour</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero" style="background-image: url('images/hero.jpg');" aria-label="Hero Banner">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <!-- Inline CSS example: subtle gold accent styling for demonstration -->
+        <span class="hero-badge" style="letter-spacing: 0.14em;">Domestic &bull; International &bull; Religious Tours</span>
+        <h1>Discover the World with <span style="color: #E3BE67;">WanderWise</span> Travels</h1>
+        <p>
+          Your Journey, Our Responsibility. From the breathtaking peaks of northern Pakistan
+          to iconic global destinations and serene spiritual journeys, explore curated sample
+          tour packages crafted for families, students, and explorers.
+        </p>
+
+        <div class="hero-actions">
+          <a href="packages.html" class="btn btn-gold">Explore Packages</a>
+          <a href="about.html" class="btn btn-outline-light">Learn About Us</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>10</strong>
+            <span>Sample Tour Packages</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3</strong>
+            <span>Travel Categories</span>
+          </div>
+          <div class="hero-stat">
+            <strong>PKR</strong>
+            <span>Transparent Pricing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUICK CATEGORY CARDS -->
+    <section class="section-beige" style="padding-bottom: 30px;" aria-label="Tour Categories">
+      <div class="container">
+        <div class="category-strip">
+          <article class="category-pill-card">
+            <div>
+              <span class="eyebrow">Pakistan's Beauty</span>
+              <h3>Domestic Tours</h3>
+              <p>Discover Hunza, Skardu, Swat, Murree, and Naran Kaghan with scenic itineraries.</p>
+            </div>
+            <a href="packages.html?category=domestic" class="category-link">Browse 5 Domestic Tours &rarr;</a>
+          </article>
+
+          <article class="category-pill-card">
+            <div>
+              <span class="eyebrow">Global Escapes</span>
+              <h3>International Tours</h3>
+              <p>Experience vibrant cityscapes, ancient wonders, and tranquil island resorts abroad.</p>
+            </div>
+            <a href="packages.html?category=international" class="category-link">Browse 3 International Tours &rarr;</a>
+          </article>
+
+          <article class="category-pill-card">
+            <div>
+              <span class="eyebrow">Spiritual Journeys</span>
+              <h3>Religious Tours</h3>
+              <p>Thoughtfully planned Makkah and Madinah packages designed for comfort and peace.</p>
+            </div>
+            <a href="packages.html?category=religious" class="category-link">Browse 2 Religious Tours &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED DESTINATIONS SECTION (CSS Grid) -->
+    <section class="section section-white" id="featured-destinations">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Handpicked Highlights</span>
+          <h2>Featured Destinations</h2>
+          <p>
+            Preview three signature tours across our domestic, international, and religious collections.
+            All durations, prices, and facilities shown are illustrative sample details.
+          </p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Featured Card 1: Hunza -->
+          <article class="package-card">
+            <div class="card-media">
+              <img src="images/hunza.jpg" alt="Panoramic view of Hunza Valley framed by lush green terraces and snow-capped Karakoram peaks" loading="lazy">
+              <span class="category-badge badge-domestic">Domestic</span>
+              <span class="duration-badge">5 Days / 4 Nights</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Hunza Valley Adventure</h3>
+              <p class="card-desc">
+                Witness golden apricot orchards, dramatic Karakoram peaks, and the crystal-blue waters of Attabad Lake.
+              </p>
+              <div class="facilities-list">
+                <span>Hotel Stay</span>
+                <span>Breakfast</span>
+                <span>AC Transport</span>
+                <span>Tour Guide</span>
+              </div>
+              <div class="card-footer">
+                <div class="price-block">
+                  <span class="price-label">Sample Price</span>
+                  <span class="price-value">PKR 45,000</span>
+                </div>
+                <a href="contact.html?package=Hunza%20Valley%20Adventure" class="btn btn-navy btn-sm">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Card 2: Turkey -->
+          <article class="package-card">
+            <div class="card-media">
+              <img src="images/turkey.jpg" alt="Hot air balloons rising over the rocky valleys of Cappadocia, Turkey at sunrise" loading="lazy">
+              <span class="category-badge badge-international">International</span>
+              <span class="duration-badge">7 Days / 6 Nights</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Turkey Discovery</h3>
+              <p class="card-desc">
+                Explore the timeless heritage of Istanbul and the breathtaking sunrise valleys of Cappadocia.
+              </p>
+              <div class="facilities-list">
+                <span>Hotel Stay</span>
+                <span>City Tours</span>
+                <span>Transfers</span>
+                <span>Breakfast</span>
+              </div>
+              <div class="card-footer">
+                <div class="price-block">
+                  <span class="price-label">Sample Price</span>
+                  <span class="price-value">PKR 250,000</span>
+                </div>
+                <a href="contact.html?package=Turkey%20Discovery" class="btn btn-navy btn-sm">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured Card 3: Makkah Umrah -->
+          <article class="package-card">
+            <div class="card-media">
+              <img src="images/makkah.jpg" alt="Evening view of the illuminated Masjid al-Haram courtyard and Kaaba framed by an archway in Makkah" style="object-position: center 62%;" loading="lazy">
+              <span class="category-badge badge-religious">Religious</span>
+              <span class="duration-badge">7 Days / 6 Nights</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Makkah Umrah Package</h3>
+              <p class="card-desc">
+                A serene and thoughtfully guided Umrah itinerary focused on comfort, proximity, and spiritual care.
+              </p>
+              <div class="facilities-list">
+                <span>Visa Guidance</span>
+                <span>Hotel Stay</span>
+                <span>Ziyarat Tour</span>
+                <span>Transfers</span>
+              </div>
+              <div class="card-footer">
+                <div class="price-block">
+                  <span class="price-label">Sample Price</span>
+                  <span class="price-value">PKR 280,000</span>
+                </div>
+                <a href="contact.html?package=Makkah%20Umrah%20Package" class="btn btn-navy btn-sm">Book Now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="packages.html" class="btn btn-outline-navy">View All 10 Travel Packages &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHY CHOOSE US SECTION -->
+    <section class="section section-navy" id="why-choose-us">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">The WanderWise Promise</span>
+          <h2>Why Choose WanderWise Travels</h2>
+          <p>
+            Designed for peace of mind, transparent sample planning, and memorable experiences across every journey type.
+          </p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">&#9733;</div>
+            <h3>Curated Itineraries</h3>
+            <p>Carefully balanced schedules suitable for students, families, couples, and adventure groups.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">&#10003;</div>
+            <h3>Transparent PKR Rates</h3>
+            <p>Clear illustrative package pricing in Pakistani Rupees with no confusing hidden jargon.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">&#9873;</div>
+            <h3>Guided Support</h3>
+            <p>Dedicated coordinators for sightseeing, cultural tours, and respectful religious ziyarat trips.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">&#9829;</div>
+            <h3>Comfort First</h3>
+            <p>Balanced stays, convenient transfers, and thoughtful travel pacing across every destination.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SAMPLE TESTIMONIALS SECTION -->
+    <section class="section section-beige" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Traveler Stories</span>
+          <h2>Sample Customer Testimonials</h2>
+          <p>
+            Fictional sample testimonials included solely to demonstrate layout and design for this university academic project.
+          </p>
+          <div class="gold-divider"></div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div>
+              <div class="quote-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="testimonial-text">
+                "The sample Hunza Valley itinerary was well-paced and scenic. Seeing the turquoise lakes and mountain villages together made it a memorable student trip."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">AR</div>
+              <div class="author-info">
+                <strong>Amina R.</strong>
+                <span>Fictional Sample Client &bull; Hunza Tour</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="quote-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="testimonial-text">
+                "We loved how clearly the family package facilities were organized. Murree and Naran both felt easy to plan with transparent pricing right on the catalogue page."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">TM</div>
+              <div class="author-info">
+                <strong>Tariq &amp; Sara M.</strong>
+                <span>Fictional Sample Family &bull; Murree Tour</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div>
+              <div class="quote-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="testimonial-text">
+                "From hotel planning notes to guided ziyarat highlights, the Madinah and Makkah catalogue layout presented every important detail with respect and clarity."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">BK</div>
+              <div class="author-info">
+                <strong>Bilal K.</strong>
+                <span>Fictional Sample Traveler &bull; Religious Tour</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CALL TO ACTION -->
+    <section class="section section-white" style="padding-top: 20px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <span class="eyebrow" style="color: #f3d78e;">Start Planning</span>
+            <h2>Ready to Explore Our Full Tour Catalogue?</h2>
+            <p>
+              Filter across Domestic, International, and Religious packages, inspect sample itineraries,
+              and test our interactive booking inquiry form.
+            </p>
+          </div>
+          <a href="packages.html" class="btn btn-gold">Explore All Packages</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand">
+            <div class="brand-mark">W</div>
+            <div class="brand-text">
+              <span class="brand-name">WanderWise Travels</span>
+              <span class="brand-tagline">Your Journey, Our Responsibility</span>
+            </div>
+          </a>
+          <p>
+            An academic ITC Lab Travel &amp; Tour Packages Catalogue website showcasing domestic,
+            international, and religious travel plans with clean HTML, CSS, and JavaScript.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="packages.html">Travel Packages</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="packages.html?category=domestic">Domestic Tours</a></li>
+            <li><a href="packages.html?category=international">International Tours</a></li>
+            <li><a href="packages.html?category=religious">Religious Tours</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Demo Contact Info</h3>
+          <ul class="footer-contact-list">
+            <li>Phone: +92 300 0000000 (Demo)</li>
+            <li>Email: info@wanderwisetravels.example</li>
+            <li>Office: Sample Street, Demo City (Fictional)</li>
+            <li>Hours: Mon &ndash; Sat, 9:00 AM &ndash; 6:00 PM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 WanderWise Travels. Academic ITC Lab Demonstration Project.</p>
+        <p>All package rates, reviews, and contact details are illustrative placeholders.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
